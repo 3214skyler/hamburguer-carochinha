@@ -5,546 +5,697 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080510">
     <meta name="description" content="Hamburgueria Carochinha. Sabor que conquista!">
-
     <title>Hamburgueria Carochinha</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --black: #080510;
             --dark: #10091b;
+            --dark-2: #180d25;
             --purple: #a000ff;
             --violet: #7000b8;
             --gold: #ffc32b;
             --orange: #f07822;
             --white: #fff8ed;
+            --muted: rgba(255,248,237,.68);
+            --border: rgba(255,255,255,.09);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Montserrat', sans-serif;
-            background: var(--black);
             color: var(--white);
+            background: var(--black);
             overflow-x: hidden;
         }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
+        img { max-width: 100%; display: block; }
 
-        /* =================================
-           INTRO
-        ================================= */
-
+        /* INTRO */
         .intro {
             position: fixed;
             inset: 0;
             z-index: 9999;
-
             display: flex;
-            justify-content: center;
             align-items: center;
-            flex-direction: column;
-
+            justify-content: center;
             overflow: hidden;
-
             background:
-                radial-gradient(
-                    circle at center,
-                    rgba(112, 0, 184, 0.35),
-                    transparent 45%
-                ),
-                linear-gradient(
-                    135deg,
-                    #080510,
-                    #140522,
-                    #080510
-                );
-
-            transition:
-                opacity 1s ease,
-                visibility 1s ease;
+                radial-gradient(circle at center, rgba(112,0,184,.35), transparent 45%),
+                linear-gradient(135deg, #080510, #140522, #080510);
+            transition: opacity 1s ease, visibility 1s ease;
         }
-
-        .intro.hide {
-            opacity: 0;
-            visibility: hidden;
-        }
-
+        .intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
         .intro-content {
             position: relative;
             z-index: 5;
-
             display: flex;
-            align-items: center;
-            justify-content: center;
             flex-direction: column;
-
+            align-items: center;
             text-align: center;
+            padding: 20px;
         }
-
-        /* LOGÓTIPO */
-
         .intro-logo {
-            font-size: clamp(2.5rem, 9vw, 5rem);
+            font-size: clamp(2.1rem, 9vw, 5rem);
             font-weight: 900;
             letter-spacing: 5px;
-
-            color: var(--white);
-
             opacity: 0;
             transform: translateY(30px);
-
             animation: logoEntrance 1s ease forwards;
         }
-
-        .intro-logo span {
-            color: var(--gold);
-        }
-
+        .intro-logo span { color: var(--gold); }
         .intro-line {
             width: 0;
             height: 3px;
-
             margin-top: 12px;
-
-            background: linear-gradient(
-                90deg,
-                transparent,
-                var(--purple),
-                var(--gold),
-                transparent
-            );
-
+            background: linear-gradient(90deg, transparent, var(--purple), var(--gold), transparent);
             box-shadow: 0 0 15px var(--purple);
-
-            animation: lineEntrance 1s ease 0.5s forwards;
+            animation: lineEntrance 1s ease .5s forwards;
         }
-
-        /* HAMBÚRGUER */
-
         .intro-burger {
             position: relative;
-
             width: min(75vw, 340px);
-            aspect-ratio: 1 / 1;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
             margin-top: 20px;
-
             opacity: 0;
-            transform: translateY(100px) scale(0.5);
-
-            animation:
-                burgerEntrance 1.2s cubic-bezier(.2,.8,.2,1) 0.4s forwards,
-                burgerFloat 3s ease-in-out 1.7s infinite;
+            transform: translateY(80px) scale(.65);
+            animation: burgerEntrance 1.2s cubic-bezier(.2,.8,.2,1) .4s forwards,
+                       burgerFloat 3s ease-in-out 1.7s infinite;
         }
-
         .intro-burger::before {
             content: "";
-
             position: absolute;
             inset: 15%;
-
             border-radius: 50%;
-
             background: var(--purple);
             filter: blur(65px);
-            opacity: 0.35;
-
+            opacity: .35;
             animation: glowPulse 3s ease-in-out infinite;
         }
-
         .intro-burger img {
             position: relative;
             z-index: 2;
-
             width: 100%;
             height: 100%;
-
             object-fit: contain;
-
-            filter:
-                drop-shadow(0 15px 30px rgba(0,0,0,0.6))
-                drop-shadow(0 0 25px rgba(160,0,255,0.4));
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,.6)) drop-shadow(0 0 25px rgba(160,0,255,.4));
         }
-
-        /* FRASE */
-
         .intro-tagline {
             margin-top: 15px;
-
-            font-size: clamp(0.65rem, 2.5vw, 0.9rem);
-            font-weight: 700;
-
-            letter-spacing: 5px;
             color: var(--gold);
-
+            font-size: clamp(.65rem, 2.5vw, .9rem);
+            font-weight: 800;
+            letter-spacing: 5px;
             opacity: 0;
-
             animation: taglineEntrance 1s ease 1.2s forwards;
         }
-
         .intro-subtitle {
             margin-top: 12px;
-
-            font-size: 0.65rem;
-            letter-spacing: 4px;
-
-            color: rgba(255,255,255,0.55);
-
+            color: rgba(255,255,255,.55);
+            font-size: .62rem;
+            letter-spacing: 3px;
             opacity: 0;
-
             animation: taglineEntrance 1s ease 1.5s forwards;
         }
-
-        /* PARTÍCULAS */
-
-        .particles {
+        .intro-ring {
             position: absolute;
-            inset: 0;
-
-            overflow: hidden;
-            pointer-events: none;
+            width: min(90vw, 600px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(160,0,255,.18);
+            border-radius: 50%;
+            animation: rotateRing 25s linear infinite;
         }
-
+        .intro-ring::before {
+            content: "";
+            position: absolute;
+            inset: 25%;
+            border: 1px solid rgba(255,195,43,.15);
+            border-radius: 50%;
+        }
+        .particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
         .particle {
             position: absolute;
-
+            bottom: -10px;
             width: 4px;
             height: 4px;
-
             border-radius: 50%;
-
             background: var(--gold);
             box-shadow: 0 0 12px var(--gold);
-
             animation: particleFloat linear infinite;
         }
 
-        /* CÍRCULOS DECORATIVOS */
-
-        .intro-ring {
+        /* CABEÇALHO */
+        .site-header {
             position: absolute;
-
-            width: min(90vw, 600px);
-            aspect-ratio: 1 / 1;
-
-            border: 1px solid rgba(160,0,255,0.18);
-            border-radius: 50%;
-
-            animation: rotateRing 25s linear infinite;
-        }
-
-        .intro-ring::before {
-            content: "";
-
-            position: absolute;
-            inset: 25%;
-
-            border: 1px solid rgba(255,195,43,0.15);
-            border-radius: 50%;
-        }
-
-        /* =================================
-           ANIMAÇÕES
-        ================================= */
-
-        @keyframes logoEntrance {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes lineEntrance {
-            to {
-                width: 85%;
-            }
-        }
-
-        @keyframes burgerEntrance {
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        @keyframes burgerFloat {
-            0%, 100% {
-                translate: 0 0;
-            }
-
-            50% {
-                translate: 0 -12px;
-            }
-        }
-
-        @keyframes taglineEntrance {
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes glowPulse {
-            0%, 100% {
-                opacity: 0.25;
-                transform: scale(0.9);
-            }
-
-            50% {
-                opacity: 0.5;
-                transform: scale(1.15);
-            }
-        }
-
-        @keyframes particleFloat {
-            from {
-                transform: translateY(110vh);
-                opacity: 0;
-            }
-
-            20% {
-                opacity: 1;
-            }
-
-            to {
-                transform: translateY(-10vh);
-                opacity: 0;
-            }
-        }
-
-        @keyframes rotateRing {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* =================================
-           PÁGINA INICIAL
-        ================================= */
-
-        .home {
-            min-height: 100vh;
-
+            z-index: 20;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 22px 7%;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            background: rgba(8,5,16,.55);
+            backdrop-filter: blur(14px);
+        }
+        .brand {
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+        .brand span { color: var(--gold); }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a {
+            color: var(--muted);
+            font-size: .78rem;
+            font-weight: 700;
+            transition: color .25s ease;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .header-cta, .primary-btn {
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
+            min-height: 48px;
+            padding: 0 24px;
+            border: 0;
+            border-radius: 30px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--purple), var(--violet));
+            font-size: .76rem;
+            font-weight: 900;
+            letter-spacing: .5px;
+            box-shadow: 0 8px 28px rgba(160,0,255,.25);
+            transition: transform .25s ease, box-shadow .25s ease;
+            cursor: pointer;
+        }
+        .header-cta:hover, .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(160,0,255,.4);
+        }
+        .menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--white);
+            background: var(--dark);
+            font-size: 1.35rem;
+            cursor: pointer;
+        }
 
-            flex-direction: column;
-            text-align: center;
-
-            padding: 30px;
-
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 760px;
+            min-height: 100svh;
+            padding: 150px 7% 90px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            align-items: center;
+            gap: 30px;
+            overflow: hidden;
             background:
-                radial-gradient(
-                    circle at 50% 30%,
-                    rgba(112,0,184,0.2),
-                    transparent 45%
-                ),
+                radial-gradient(ellipse at 75% 48%, rgba(112,0,184,.23), transparent 38%),
+                radial-gradient(ellipse at 10% 85%, rgba(240,120,34,.08), transparent 35%),
                 var(--black);
         }
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 430px;
+            right: 8%;
+            top: 22%;
+            border: 1px solid rgba(160,0,255,.13);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(160,0,255,.025), 0 0 0 75px rgba(160,0,255,.02);
+            pointer-events: none;
+        }
+        .hero-copy { position: relative; z-index: 2; max-width: 650px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: .72rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+        .hero h1 {
+            margin-top: 22px;
+            font-size: clamp(2.8rem, 6.5vw, 6.2rem);
+            line-height: .99;
+            font-weight: 900;
+            letter-spacing: -3px;
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--purple);
+            text-shadow: 0 0 35px rgba(160,0,255,.25);
+        }
+        .hero-copy p {
+            max-width: 490px;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: .98rem;
+            line-height: 1.9;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 34px; }
+        .secondary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 0 24px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            color: var(--white);
+            font-size: .76rem;
+            font-weight: 800;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .secondary-btn:hover { border-color: var(--gold); background: rgba(255,195,43,.07); }
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            min-width: 0;
+        }
+        .hero-glow {
+            position: absolute;
+            width: min(90%, 480px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(160,0,255,.2);
+            filter: blur(85px);
+        }
+        .hero-burger {
+            position: relative;
+            width: min(100%, 540px);
+            max-height: 540px;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 35px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(160,0,255,.2));
+            animation: heroFloat 5s ease-in-out infinite;
+        }
+        .hero-stamp {
+            position: absolute;
+            right: 2%;
+            bottom: 7%;
+            z-index: 3;
+            width: 112px;
+            height: 112px;
+            display: grid;
+            place-items: center;
+            padding: 12px;
+            border: 1px solid rgba(255,195,43,.65);
+            border-radius: 50%;
+            color: var(--gold);
+            background: rgba(8,5,16,.8);
+            text-align: center;
+            font-size: .65rem;
+            font-weight: 900;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            transform: rotate(10deg);
+        }
 
-        .home h1 {
-            font-size: clamp(2rem, 7vw, 4rem);
+        /* FAIXA DE DESTAQUES */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: #0d0715;
+        }
+        .highlight {
+            padding: 28px 18px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+        .highlight:last-child { border-right: 0; }
+        .highlight strong { display: block; color: var(--gold); font-size: .82rem; letter-spacing: 1.5px; }
+        .highlight span { display: block; margin-top: 7px; color: var(--muted); font-size: .72rem; }
+
+        /* SECÇÕES */
+        .section { padding: 105px 7%; }
+        .section-heading { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+        .section-heading .eyebrow { justify-content: center; }
+        .section-heading h2 {
+            margin-top: 16px;
+            font-size: clamp(2rem, 4.5vw, 3.7rem);
+            line-height: 1.08;
             font-weight: 900;
         }
+        .section-heading h2 span { color: var(--purple); }
+        .section-heading p { margin-top: 16px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
 
-        .home h1 span {
-            color: var(--purple);
+        /* MENU - CONTEÚDO A DEFINIR */
+        .menu-section {
+            position: relative;
+            background: linear-gradient(180deg, #10091b, #080510);
+        }
+        .menu-preview {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 48px 30px;
+            border: 1px solid rgba(160,0,255,.25);
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(160,0,255,.1), rgba(255,255,255,.025));
+            text-align: center;
+        }
+        .menu-preview-icon {
+            width: 76px;
+            height: 76px;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            border-radius: 22px;
+            color: var(--gold);
+            background: rgba(160,0,255,.16);
+            font-size: 2rem;
+        }
+        .menu-preview h3 { font-size: 1.35rem; font-weight: 900; }
+        .menu-preview p {
+            max-width: 560px;
+            margin: 12px auto 0;
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.8;
         }
 
-        .home p {
-            margin-top: 15px;
-            color: rgba(255,255,255,0.65);
+        /* SOBRE */
+        .about-section {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            align-items: center;
+            gap: 65px;
+            background: #0b0612;
         }
-
-        .home img {
-            width: min(75vw, 350px);
-            margin: 25px 0;
+        .about-image-wrap {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 380px;
+            border: 1px solid rgba(160,0,255,.2);
+            border-radius: 28px;
+            background: radial-gradient(circle, rgba(112,0,184,.2), transparent 65%), #10091b;
+            overflow: hidden;
+        }
+        .about-image-wrap img {
+            width: min(90%, 390px);
             object-fit: contain;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,.5));
         }
+        .about-copy .eyebrow { margin-bottom: 18px; }
+        .about-copy h2 { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; font-weight: 900; }
+        .about-copy h2 span { color: var(--gold); }
+        .about-copy p { margin-top: 20px; color: var(--muted); font-size: .9rem; line-height: 1.9; }
 
-        .home button {
-            padding: 15px 30px;
-
-            border: none;
-            border-radius: 30px;
-
-            background: linear-gradient(
-                135deg,
-                var(--purple),
-                var(--violet)
-            );
-
-            color: white;
-
-            font-weight: 800;
-            font-family: inherit;
-
-            cursor: pointer;
-
-            box-shadow: 0 0 25px rgba(160,0,255,0.35);
+        /* CONTACTO E RODAPÉ */
+        .contact-section {
+            padding: 85px 7%;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at center, rgba(112,0,184,.2), transparent 60%),
+                var(--black);
         }
-
-        @media (max-width: 480px) {
-            .intro-logo {
-                letter-spacing: 3px;
-            }
-
-            .intro-tagline {
-                letter-spacing: 3px;
-            }
-
-            .intro-subtitle {
-                letter-spacing: 2px;
-            }
+        .contact-section h2 { font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 900; }
+        .contact-section h2 span { color: var(--purple); }
+        .contact-section p { max-width: 600px; margin: 15px auto 25px; color: var(--muted); line-height: 1.8; font-size: .9rem; }
+        footer {
+            padding: 28px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-top: 1px solid var(--border);
+            color: rgba(255,255,255,.5);
+            font-size: .72rem;
         }
+        footer strong { color: var(--white); letter-spacing: 1px; }
+        footer strong span { color: var(--gold); }
 
+        /* ANIMAÇÕES E RESPONSIVIDADE */
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        @keyframes logoEntrance { to { opacity: 1; transform: translateY(0); } }
+        @keyframes lineEntrance { to { width: 85%; } }
+        @keyframes burgerEntrance { to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes burgerFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+        @keyframes taglineEntrance { to { opacity: 1; } }
+        @keyframes glowPulse { 0%,100% { opacity: .25; transform: scale(.9); } 50% { opacity: .5; transform: scale(1.15); } }
+        @keyframes particleFloat { from { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(-110vh); opacity: 0; } }
+        @keyframes rotateRing { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+        @keyframes heroFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-13px) rotate(1deg); } }
+
+        @media (max-width: 900px) {
+            .site-header { padding: 18px 5%; }
+            .nav-links { gap: 18px; }
+            .hero { padding-left: 5%; padding-right: 5%; grid-template-columns: 1fr 1fr; }
+            .section { padding: 85px 5%; }
+            .about-section { gap: 35px; }
+        }
+        @media (max-width: 680px) {
+            .site-header { padding: 14px 5%; }
+            .brand { font-size: 1rem; }
+            .menu-toggle { display: block; }
+            .header-cta { display: none; }
+            .nav-links {
+                position: absolute;
+                top: calc(100% + 1px);
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 5% 18px;
+                background: rgba(8,5,16,.97);
+                border-bottom: 1px solid var(--border);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 14px 5px; border-bottom: 1px solid rgba(255,255,255,.06); }
+            .hero {
+                min-height: auto;
+                padding: 125px 6% 65px;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+            .hero-copy { margin: 0 auto; }
+            .hero .eyebrow { justify-content: center; font-size: .62rem; letter-spacing: 2px; }
+            .hero h1 { margin-top: 18px; font-size: clamp(2.7rem, 12vw, 4.4rem); letter-spacing: -2px; }
+            .hero-copy p { margin: 18px auto 0; font-size: .86rem; }
+            .hero-actions { justify-content: center; margin-top: 25px; }
+            .hero-visual { margin-top: 8px; }
+            .hero-burger { width: min(88vw, 390px); max-height: 390px; }
+            .hero::after { width: 270px; height: 270px; right: 50%; top: auto; bottom: 5%; transform: translateX(50%); }
+            .hero-stamp { width: 82px; height: 82px; right: 2%; bottom: 4%; font-size: .5rem; }
+            .highlights { grid-template-columns: 1fr; }
+            .highlight { padding: 19px; border-right: 0; border-bottom: 1px solid var(--border); }
+            .highlight:last-child { border-bottom: 0; }
+            .section { padding: 70px 6%; }
+            .section-heading { margin-bottom: 32px; }
+            .menu-preview { padding: 35px 22px; }
+            .about-section { grid-template-columns: 1fr; gap: 35px; }
+            .about-image-wrap { min-height: 280px; }
+            .about-image-wrap img { width: min(80%, 300px); }
+            .about-copy { text-align: center; }
+            .about-copy .eyebrow { justify-content: center; }
+            .contact-section { padding: 70px 6%; }
+            footer { flex-direction: column; text-align: center; padding: 25px 6%; }
+            .intro-logo { letter-spacing: 3px; }
+            .intro-tagline { letter-spacing: 3px; }
+            .intro-subtitle { letter-spacing: 2px; line-height: 1.6; }
+            .intro-burger { width: min(78vw, 310px); }
+        }
         @media (prefers-reduced-motion: reduce) {
-            .intro-ring,
-            .intro-burger,
-            .particle {
-                animation: none;
-            }
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
         }
     </style>
 </head>
 
 <body>
-
-    <!-- =================================
-         INTRO CAROCHINHA
-    ================================== -->
-
-    <section class="intro" id="carochinhaIntro">
-
+    <!-- INTRO -->
+    <section class="intro" id="carochinhaIntro" aria-label="Introdução da Hamburgueria Carochinha">
         <div class="intro-ring"></div>
-
         <div class="particles" id="particles"></div>
-
         <div class="intro-content">
-
-            <h1 class="intro-logo">
-                CAROCHINHA<span>.</span>
-            </h1>
-
+            <h1 class="intro-logo">CAROCHINHA<span>.</span></h1>
             <div class="intro-line"></div>
-
             <div class="intro-burger">
-
-                <img
-                    src="assets/images/burger-carochinha.png"
-                    alt="Hambúrguer Carochinha"
-                >
-
+                <img src="assets/images/burger-carochinha.png" alt="Hambúrguer Carochinha">
             </div>
-
-            <p class="intro-tagline">
-                SABOR QUE CONQUISTA!
-            </p>
-
-            <p class="intro-subtitle">
-                PREPARADO PARA UMA EXPERIÊNCIA ÚNICA
-            </p>
-
+            <p class="intro-tagline">SABOR QUE CONQUISTA!</p>
+            <p class="intro-subtitle">PREPARADO PARA UMA EXPERIÊNCIA ÚNICA</p>
         </div>
-
     </section>
 
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+        <a class="brand" href="#inicio">CAROCHINHA<span>.</span></a>
+        <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+            <a href="#inicio">Início</a>
+            <a href="#menu">Menu</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <a class="header-cta" href="#contacto">FAZER PEDIDO</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </header>
 
-    <!-- =================================
-         PÁGINA PRINCIPAL
-    ================================== -->
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="hero-copy reveal">
+                <span class="eyebrow">BEM-VINDO À CAROCHINHA</span>
+                <h1>O sabor que<br><span>conquista.</span></h1>
+                <p>Há momentos que pedem algo especial. Descobre a experiência Carochinha e prepara-te para saborear cada momento.</p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="#menu">EXPLORAR MENU</a>
+                    <a class="secondary-btn" href="#sobre">CONHECER-NOS</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="hero-glow"></div>
+                <img class="hero-burger" src="assets/images/burger-carochinha.png" alt="Hambúrguer da Hamburgueria Carochinha">
+                <div class="hero-stamp">SABOR<br>QUE<br>CONQUISTA</div>
+            </div>
+        </section>
 
-    <main class="home">
+        <!-- DESTAQUES -->
+        <section class="highlights" aria-label="Destaques da marca">
+            <div class="highlight">
+                <strong>CAROCHINHA</strong>
+                <span>Uma identidade cheia de sabor</span>
+            </div>
+            <div class="highlight">
+                <strong>FEITO PARA TI</strong>
+                <span>Uma experiência para recordar</span>
+            </div>
+            <div class="highlight">
+                <strong>SABOR QUE CONQUISTA</strong>
+                <span>O nosso compromisso</span>
+            </div>
+        </section>
 
-        <h1>
-            HAMBURGUERIA <span>CAROCHINHA</span>
-        </h1>
+        <!-- MENU -->
+        <section class="section menu-section" id="menu">
+            <div class="section-heading reveal">
+                <span class="eyebrow">DESCOBRE</span>
+                <h2>O nosso <span>menu</span></h2>
+                <p>Estamos a preparar esta área para apresentar os produtos da Hamburgueria Carochinha.</p>
+            </div>
+            <div class="menu-preview reveal">
+                <div class="menu-preview-icon">🍔</div>
+                <h3>Em breve, o menu Carochinha</h3>
+                <p>Os nossos hambúrgueres, acompanhamentos, bebidas, fotografias e preços serão apresentados aqui. Primeiro vamos organizar os produtos reais para não mostrar informações erradas.</p>
+            </div>
+        </section>
 
-        <img
-            src="assets/images/burger-carochinha.png"
-            alt="Hambúrguer Carochinha"
-        >
+        <!-- SOBRE -->
+        <section class="section about-section" id="sobre">
+            <div class="about-image-wrap reveal">
+                <img src="assets/images/burger-carochinha.png" alt="Hambúrguer Carochinha">
+            </div>
+            <div class="about-copy reveal">
+                <span class="eyebrow">A NOSSA MARCA</span>
+                <h2>Mais do que um hambúrguer. <span>Uma experiência.</span></h2>
+                <p>A Hamburgueria Carochinha nasceu para proporcionar momentos saborosos e especiais. Queremos que cada visita seja marcada por uma experiência agradável e pelo sabor que conquista.</p>
+            </div>
+        </section>
 
-        <p>
-            Sabor que conquista!
-        </p>
-
-        <br>
-
-        <button>
-            EXPLORAR MENU
-        </button>
-
+        <!-- CONTACTO -->
+        <section class="contact-section" id="contacto">
+            <div class="reveal">
+                <span class="eyebrow">ESTAMOS À TUA ESPERA</span>
+                <h2>Vamos matar essa <span>vontade?</span></h2>
+                <p>Em breve, esta área terá os contactos, localização e formas de fazer o teu pedido.</p>
+                <a class="primary-btn" href="#menu">VER O MENU</a>
+            </div>
+        </section>
     </main>
 
-
-    <!-- =================================
-         JAVASCRIPT
-    ================================== -->
+    <footer>
+        <strong>HAMBURGUERIA <span>CAROCHINHA</span></strong>
+        <span>© <span id="year"></span> Hamburgueria Carochinha. Todos os direitos reservados.</span>
+        <span>Sabor que conquista!</span>
+    </footer>
 
     <script>
-
-        // PARTICULAS DO INTRO
-
+        // PARTÍCULAS DO INTRO
         const particles = document.getElementById("particles");
-
         for (let i = 0; i < 45; i++) {
-
             const particle = document.createElement("span");
-
             particle.className = "particle";
-
             particle.style.left = Math.random() * 100 + "%";
-
-            particle.style.animationDuration =
-                (4 + Math.random() * 7) + "s";
-
-            particle.style.animationDelay =
-                Math.random() * 5 + "s";
-
+            particle.style.animationDuration = (4 + Math.random() * 7) + "s";
+            particle.style.animationDelay = Math.random() * 5 + "s";
             const size = 2 + Math.random() * 3;
-
             particle.style.width = size + "px";
             particle.style.height = size + "px";
-
             particles.appendChild(particle);
         }
 
-
         // FECHAR INTRO AUTOMATICAMENTE
-
         const intro = document.getElementById("carochinhaIntro");
-
         window.addEventListener("load", () => {
-
-            setTimeout(() => {
-
+            window.setTimeout(() => {
                 intro.classList.add("hide");
-
-                setTimeout(() => {
-                    intro.remove();
-                }, 1100);
-
+                window.setTimeout(() => intro.remove(), 1100);
             }, 4000);
-
         });
 
-    </script>
+        // MENU MOBILE
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
 
+        // ANIMAÇÕES AO ENTRAR NAS SECÇÕES
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealItems.forEach(item => observer.observe(item));
+        } else {
+            revealItems.forEach(item => item.classList.add("visible"));
+        }
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
