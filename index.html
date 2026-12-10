@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080510">
+    <meta name="description" content="Hamburgueria Carochinha. Sabor que conquista!">
+
+    <title>Hamburgueria Carochinha</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #080510;
+            --dark: #10091b;
+            --purple: #a000ff;
+            --violet: #7000b8;
+            --gold: #ffc32b;
+            --orange: #f07822;
+            --white: #fff8ed;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* =================================
+           INTRO
+        ================================= */
+
+        .intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(112, 0, 184, 0.35),
+                    transparent 45%
+                ),
+                linear-gradient(
+                    135deg,
+                    #080510,
+                    #140522,
+                    #080510
+                );
+
+            transition:
+                opacity 1s ease,
+                visibility 1s ease;
+        }
+
+        .intro.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 5;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            text-align: center;
+        }
+
+        /* LOGÓTIPO */
+
+        .intro-logo {
+            font-size: clamp(2.5rem, 9vw, 5rem);
+            font-weight: 900;
+            letter-spacing: 5px;
+
+            color: var(--white);
+
+            opacity: 0;
+            transform: translateY(30px);
+
+            animation: logoEntrance 1s ease forwards;
+        }
+
+        .intro-logo span {
+            color: var(--gold);
+        }
+
+        .intro-line {
+            width: 0;
+            height: 3px;
+
+            margin-top: 12px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--purple),
+                var(--gold),
+                transparent
+            );
+
+            box-shadow: 0 0 15px var(--purple);
+
+            animation: lineEntrance 1s ease 0.5s forwards;
+        }
+
+        /* HAMBÚRGUER */
+
+        .intro-burger {
+            position: relative;
+
+            width: min(75vw, 340px);
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-top: 20px;
+
+            opacity: 0;
+            transform: translateY(100px) scale(0.5);
+
+            animation:
+                burgerEntrance 1.2s cubic-bezier(.2,.8,.2,1) 0.4s forwards,
+                burgerFloat 3s ease-in-out 1.7s infinite;
+        }
+
+        .intro-burger::before {
+            content: "";
+
+            position: absolute;
+            inset: 15%;
+
+            border-radius: 50%;
+
+            background: var(--purple);
+            filter: blur(65px);
+            opacity: 0.35;
+
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        .intro-burger img {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            filter:
+                drop-shadow(0 15px 30px rgba(0,0,0,0.6))
+                drop-shadow(0 0 25px rgba(160,0,255,0.4));
+        }
+
+        /* FRASE */
+
+        .intro-tagline {
+            margin-top: 15px;
+
+            font-size: clamp(0.65rem, 2.5vw, 0.9rem);
+            font-weight: 700;
+
+            letter-spacing: 5px;
+            color: var(--gold);
+
+            opacity: 0;
+
+            animation: taglineEntrance 1s ease 1.2s forwards;
+        }
+
+        .intro-subtitle {
+            margin-top: 12px;
+
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+
+            color: rgba(255,255,255,0.55);
+
+            opacity: 0;
+
+            animation: taglineEntrance 1s ease 1.5s forwards;
+        }
+
+        /* PARTÍCULAS */
+
+        .particles {
+            position: absolute;
+            inset: 0;
+
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+
+            width: 4px;
+            height: 4px;
+
+            border-radius: 50%;
+
+            background: var(--gold);
+            box-shadow: 0 0 12px var(--gold);
+
+            animation: particleFloat linear infinite;
+        }
+
+        /* CÍRCULOS DECORATIVOS */
+
+        .intro-ring {
+            position: absolute;
+
+            width: min(90vw, 600px);
+            aspect-ratio: 1 / 1;
+
+            border: 1px solid rgba(160,0,255,0.18);
+            border-radius: 50%;
+
+            animation: rotateRing 25s linear infinite;
+        }
+
+        .intro-ring::before {
+            content: "";
+
+            position: absolute;
+            inset: 25%;
+
+            border: 1px solid rgba(255,195,43,0.15);
+            border-radius: 50%;
+        }
+
+        /* =================================
+           ANIMAÇÕES
+        ================================= */
+
+        @keyframes logoEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineEntrance {
+            to {
+                width: 85%;
+            }
+        }
+
+        @keyframes burgerEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes burgerFloat {
+            0%, 100% {
+                translate: 0 0;
+            }
+
+            50% {
+                translate: 0 -12px;
+            }
+        }
+
+        @keyframes taglineEntrance {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.9);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes particleFloat {
+            from {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rotateRing {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =================================
+           PÁGINA INICIAL
+        ================================= */
+
+        .home {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+            text-align: center;
+
+            padding: 30px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 30%,
+                    rgba(112,0,184,0.2),
+                    transparent 45%
+                ),
+                var(--black);
+        }
+
+        .home h1 {
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-weight: 900;
+        }
+
+        .home h1 span {
+            color: var(--purple);
+        }
+
+        .home p {
+            margin-top: 15px;
+            color: rgba(255,255,255,0.65);
+        }
+
+        .home img {
+            width: min(75vw, 350px);
+            margin: 25px 0;
+            object-fit: contain;
+        }
+
+        .home button {
+            padding: 15px 30px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                135deg,
+                var(--purple),
+                var(--violet)
+            );
+
+            color: white;
+
+            font-weight: 800;
+            font-family: inherit;
+
+            cursor: pointer;
+
+            box-shadow: 0 0 25px rgba(160,0,255,0.35);
+        }
+
+        @media (max-width: 480px) {
+            .intro-logo {
+                letter-spacing: 3px;
+            }
+
+            .intro-tagline {
+                letter-spacing: 3px;
+            }
+
+            .intro-subtitle {
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .intro-ring,
+            .intro-burger,
+            .particle {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================
+         INTRO CAROCHINHA
+    ================================== -->
+
+    <section class="intro" id="carochinhaIntro">
+
+        <div class="intro-ring"></div>
+
+        <div class="particles" id="particles"></div>
+
+        <div class="intro-content">
+
+            <h1 class="intro-logo">
+                CAROCHINHA<span>.</span>
+            </h1>
+
+            <div class="intro-line"></div>
+
+            <div class="intro-burger">
+
+                <img
+                    src="assets/images/burger-carochinha.png"
+                    alt="Hambúrguer Carochinha"
+                >
+
+            </div>
+
+            <p class="intro-tagline">
+                SABOR QUE CONQUISTA!
+            </p>
+
+            <p class="intro-subtitle">
+                PREPARADO PARA UMA EXPERIÊNCIA ÚNICA
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PÁGINA PRINCIPAL
+    ================================== -->
+
+    <main class="home">
+
+        <h1>
+            HAMBURGUERIA <span>CAROCHINHA</span>
+        </h1>
+
+        <img
+            src="assets/images/burger-carochinha.png"
+            alt="Hambúrguer Carochinha"
+        >
+
+        <p>
+            Sabor que conquista!
+        </p>
+
+        <br>
+
+        <button>
+            EXPLORAR MENU
+        </button>
+
+    </main>
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        // PARTICULAS DO INTRO
+
+        const particles = document.getElementById("particles");
+
+        for (let i = 0; i < 45; i++) {
+
+            const particle = document.createElement("span");
+
+            particle.className = "particle";
+
+            particle.style.left = Math.random() * 100 + "%";
+
+            particle.style.animationDuration =
+                (4 + Math.random() * 7) + "s";
+
+            particle.style.animationDelay =
+                Math.random() * 5 + "s";
+
+            const size = 2 + Math.random() * 3;
+
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+
+            particles.appendChild(particle);
+        }
+
+
+        // FECHAR INTRO AUTOMATICAMENTE
+
+        const intro = document.getElementById("carochinhaIntro");
+
+        window.addEventListener("load", () => {
+
+            setTimeout(() => {
+
+                intro.classList.add("hide");
+
+                setTimeout(() => {
+                    intro.remove();
+                }, 1100);
+
+            }, 4000);
+
+        });
+
+    </script>
+
+</body>
+</html>
