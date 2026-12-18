@@ -271,7 +271,7 @@
         @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 680px) {
             .products-grid { grid-template-columns: 1fr; gap: 15px; }
-            .product-card { display: grid; grid-template-columns: 95px 1fr; }
+            .product-card { display: flex; flex-direction: column; }
             .product-card-top { min-height: 100%; font-size: 2.5rem; }
             .product-card-body { padding: 15px; }
             .product-card p { min-height: 0; }
@@ -358,7 +358,6 @@
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
             .reveal { opacity: 1; transform: none; }
         }
-    </style>
 
 @media(max-width:850px){
       .nav-links{gap:15px}.nav-links a{font-size:.65rem}
@@ -488,8 +487,9 @@
           <button class="category-btn active" type="button" data-category="todos" aria-pressed="true">TODOS</button>
           <button class="category-btn" type="button" data-category="hamburgueres" aria-pressed="false">HAMBÚRGUERES</button>
           <button class="category-btn" type="button" data-category="cachorros" aria-pressed="false">CACHORROS</button>
+          <button class="category-btn" type="button" data-category="entradas" aria-pressed="false">ENTRADAS</button>
           <button class="category-btn" type="button" data-category="fahitas" aria-pressed="false">FAHITAS</button>
-          <button class="category-btn" type="button" data-category="feniozinhos" aria-pressed="false">FENIOZINHOS</button>
+          <button class="category-btn" type="button" data-category="bebidas" aria-pressed="false">BEBIDAS</button>
         </div>
 
         <div class="menu-products" id="menuProducts" aria-live="polite"></div>
@@ -616,54 +616,175 @@
       });
     }
 
-    // PRODUTOS DA CAROCHINHA
+
+    // MENU OFICIAL DA HAMBURGUERIA CAROCHINHA
+    function criarProdutos(categoria, categoriaLabel, emoji, itens) {
+      return itens.map((item, index) => ({
+        id: item[3] || `${categoria}-${categoriaLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${index + 1}`,
+        category: categoria,
+        categoryLabel: item[4] || categoriaLabel,
+        name: item[0],
+        price: item[1],
+        description: item[2] || "Disponível no menu oficial da Carochinha.",
+        emoji
+      }));
+    }
+
     const menuData = [
-      {
-        id: "hamburguer-carochinha",
-        category: "hamburgueres",
-        categoryLabel: "Hambúrgueres",
-        name: "Hambúrguer Carochinha",
-        price: 3000,
-        description: "Uma das opções da casa para quem procura o sabor Carochinha.",
-        image: "assets/images/burger-carochinha.png",
-        alt: "Hambúrguer Carochinha"
-      },
-      {
-        id: "cachorro-carochinha",
-        category: "cachorros",
-        categoryLabel: "Cachorros",
-        name: "Cachorro Carochinha",
-        price: 1700,
-        description: "Uma opção clássica do nosso menu, perfeita para a tua fome.",
-        emoji: "🌭"
-      },
-      {
-        id: "cachorro-sicasal",
-        category: "cachorros",
-        categoryLabel: "Cachorros",
-        name: "Cachorro Especial com Salsicha Sicasal",
-        price: 1500,
-        description: "Cachorro especial preparado com salsicha Sicasal.",
-        emoji: "🌭"
-      },
-      {
-        id: "fahita-carochinha",
-        category: "fahitas",
-        categoryLabel: "Fahitas",
-        name: "Fahita",
-        price: 3000,
-        description: "Uma escolha diferente para variar o teu pedido.",
-        emoji: "🌮"
-      },
-      {
-        id: "feniozinho-carne",
-        category: "feniozinhos",
-        categoryLabel: "Feniozinhos",
-        name: "Feniozinho de carne",
-        price: 2000,
-        description: "Uma opção de carne disponível no menu Carochinha.",
-        emoji: "🥩"
-      }
+      ...criarProdutos("hamburgueres", "Hambúrgueres", "🍔", [
+        ["Normal", 2000, "Carne, ovo, milho doce, cenoura, queijo, fiambre, chouriço, batata palha e molhos."],
+        ["Feniozinho de carne", 2500, "Carne, chouriço, bacon, queijo, fiambre, batata pré-frita e molhos.", "feniozinho-carne"],
+        ["Carochinha Double", 3000, "2 carnes, 2 ovos, milho doce, cenoura, queijo, fiambre, chouriço, batata palha e molhos.", "hamburguer-carochinha"],
+        ["No prato", 4000, "Carne, ovo, milho doce, cenoura, queijo, chouriço Sicasal, batata frita e molhos."],
+        ["Combo Carochinha Double", 4600, "Carochinha Double + batata frita + bebida em lata (efervescente ou refrigerante)."]
+      ]),
+
+      ...criarProdutos("cachorros", "Cachorros", "🌭", [
+        ["Normal", 800, "Salsicha, milho doce, batata palha, cenoura e molhos."],
+        ["Especial — Salsicha de galinha", 1000, "Salsicha, ovo, milho doce, batata palha, cenoura, fiambre e molhos."],
+        ["Especial — Salsicha de Sicasal", 1500, "Metade da salsicha de Sicasal, ovo, milho doce, batata palha, cenoura, fiambre e molhos.", "cachorro-sicasal"],
+        ["Carochinha — Salsicha de Sicasal", 1700, "Salsicha de Sicasal, milho doce, batata palha, cenoura, fiambre, alface e molhos.", "cachorro-carochinha"],
+        ["Combo Carochinha", 3000, "Carochinha + batata frita + bebida em lata (efervescente ou refrigerante)."]
+      ]),
+
+      ...criarProdutos("entradas", "Entradas", "🍟", [
+        ["Sopa", 1500],
+        ["Ovo fervido", 300],
+        ["Sandes", 1000],
+        ["Petisco", 1500],
+        ["Batata", 1000]
+      ]),
+
+      ...criarProdutos("fahitas", "Fahitas", "🌮", [
+        ["Fahita de frango", 3000, "Milho doce, cenoura, pimento, queijo e molhos.", "fahita-carochinha"],
+        ["Fahita de carne", 3500, "Milho doce, cenoura, pimento, queijo e molhos."]
+      ]),
+
+      ...criarProdutos("bebidas", "Águas", "💧", [
+        ["Orion 2L", 400, "Água — embalagem de 2 litros."],
+        ["Orion pequena", 200, "Água — embalagem pequena."]
+      ]),
+
+      ...criarProdutos("bebidas", "Cervejas", "🍺", [
+        ["Cuca — lata", 700],
+        ["Eka — lata", 700],
+        ["Nocal — lata", 700],
+        ["Doppel — lata", 700],
+        ["Tigra — lata", 700],
+        ["S. Bock — lata", 700],
+        ["Cuca — garrafa", 350],
+        ["Eka — garrafa", 350],
+        ["Nocal — garrafa", 350],
+        ["Doppel — garrafa", 350],
+        ["Tigra — garrafa", 350]
+      ]),
+
+      ...criarProdutos("bebidas", "Yolo", "🥤", [
+        ["Yolo azul — garrafa", 500],
+        ["Yolo preta — garrafa", 500]
+      ]),
+
+      ...criarProdutos("bebidas", "Refrigerantes", "🥤", [
+        ["Fanta — lata", 700],
+        ["Sprite — lata", 700],
+        ["Coca-Cola — lata", 700],
+        ["Fanta — garrafa", 300],
+        ["Sprite — garrafa", 300],
+        ["Coca-Cola — garrafa", 300],
+        ["Água tónica", 700],
+        ["Top", 250],
+        ["Vida Nobre", 150],
+        ["Astro", 300],
+        ["Yala", 400],
+        ["Zipp", 300],
+        ["Blue", 200]
+      ]),
+
+      ...criarProdutos("bebidas", "Booster", "🥤", [
+        ["Cider — lata", 700],
+        ["M & L — lata", 700],
+        ["Coco-Pina — lata", 700],
+        ["Morango — lata", 700],
+        ["Cider — garrafa", 300],
+        ["M & L — garrafa", 300],
+        ["Coco-Pina — garrafa", 300],
+        ["Morango — garrafa", 300]
+      ]),
+
+      ...criarProdutos("bebidas", "Smirnoff", "🍾", [
+        ["Smirnoff branca — lata", 1200],
+        ["Smirnoff preta — lata", 1200],
+        ["Smirnoff branca — garrafa", 800],
+        ["Smirnoff preta — garrafa", 800]
+      ]),
+
+      ...criarProdutos("bebidas", "Sumos", "🧃", [
+        ["Nutry", 1500],
+        ["Sagiko", 900],
+        ["Canajoy", 300],
+        ["Bella Plus", 200]
+      ]),
+
+      ...criarProdutos("bebidas", "Energéticas", "⚡", [
+        ["Speed — lata", 600],
+        ["Speed — bidon", 500]
+      ]),
+
+      ...criarProdutos("bebidas", "Vinho tinto", "🍷", [
+        ["Alabastro", 7000],
+        ["Alandra", 6000],
+        ["Alves Vieira", 7000],
+        ["Assobio", 8000],
+        ["D Vino", 2500],
+        ["EA", 7000],
+        ["Fazenda", 6000],
+        ["Folha Larga", 4500],
+        ["Italiano", 8500],
+        ["JP", 6000],
+        ["Mil Caminhos", 6000],
+        ["Minhos", 4000],
+        ["Paulo Laureano", 7000],
+        ["Pê Tinto", 5000],
+        ["Pias", 4000],
+        ["Porta da Tapada", 5000],
+        ["Reflexo", 4000],
+        ["Relva", 6000],
+        ["Vale de Vidigão", 3800],
+        ["Velhote", 7000]
+      ]),
+
+      ...criarProdutos("bebidas", "Vinho branco", "🍷", [
+        ["Castro", 5000],
+        ["Mabanga", 6000],
+        ["Cavalo", 5500],
+        ["Gasela", 8000]
+      ]),
+
+      ...criarProdutos("bebidas", "Vinho do pacote", "🍷", [
+        ["Tropicana", 3500],
+        ["Festa La Vida", 2500],
+        ["Fresco", 2500]
+      ]),
+
+      ...criarProdutos("bebidas", "Whisky", "🥃", [
+        ["Black & White", 12000],
+        ["Indica", 5500],
+        ["Jameson", 16000],
+        ["Passport", 6000],
+        ["Red Label", 15000],
+        ["VAT 69", 7000],
+        ["White House", 7000]
+      ]),
+
+      ...criarProdutos("bebidas", "Gin", "🍸", [
+        ["Emissario", 8000],
+        ["Amarula Best", 8000],
+        ["Amarula Original", 13000]
+      ]),
+
+      ...criarProdutos("bebidas", "Espumante", "🥂", [
+        ["JC Le Roux", 8000]
+      ])
     ];
 
     const productsContainer = document.getElementById("menuProducts");
